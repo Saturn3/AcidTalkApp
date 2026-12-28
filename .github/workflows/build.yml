@@ -91,7 +91,7 @@ jobs:
 
   macos:
     needs: analyze
-    runs-on: macos-latest
+    runs-on: macos-15-intel  # i runner ARM sono spesso saturi; Flutter produce comunque un .app universale
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
