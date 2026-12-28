@@ -12,6 +12,10 @@ Client nativo per il backend **AcidTalk 2.x** ([Saturn3/AcidTalk](https://github
 
 ## Funzionalità
 
+### Novità 2.7
+
+- **Nuova icona "Goccia acida"**: fumetto a goccia lime con tre puntini su fondo melanzana e pallino blu, applicata al logo nell'app e alle icone di Android (adattiva, rotonda, monocromatica per le icone a tema di Android 13 e icona delle notifiche), iOS, macOS e Windows. Sorgenti SVG in `assets/icon-src/`.
+
 ### Novità 2.6.1
 
 - **Testo dei messaggi selezionabile**: su desktop si seleziona trascinando con il mouse e si copia con Ctrl+C / Cmd+C o con il tasto destro. Su Android e iOS la pressione prolungata apre il menu del messaggio con "Seleziona testo" (selezione libera con le maniglie, più "Copia tutto") e "Copia testo".

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart' show Color;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 /// Notifiche native: Android, iOS, macOS, Windows (toast) e Linux.
@@ -19,7 +20,7 @@ class Notifier {
       const darwin = DarwinInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false);
       await _plugin.initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('@drawable/ic_stat_acidtalk'),
           iOS: darwin,
           macOS: darwin,
           linux: LinuxInitializationSettings(defaultActionName: 'Apri'),
@@ -75,7 +76,7 @@ class Notifier {
         body: body,
         payload: payload,
         notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails('messages', 'Messaggi', channelDescription: 'Menzioni, messaggi diretti e risposte', importance: Importance.high, priority: Priority.high, category: AndroidNotificationCategory.message),
+          android: AndroidNotificationDetails('messages', 'Messaggi', channelDescription: 'Menzioni, messaggi diretti e risposte', importance: Importance.high, priority: Priority.high, category: AndroidNotificationCategory.message, color: Color(0xFF3F0E40)),
           iOS: DarwinNotificationDetails(threadIdentifier: 'acidtalk'),
           macOS: DarwinNotificationDetails(threadIdentifier: 'acidtalk'),
         ),

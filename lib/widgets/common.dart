@@ -7,21 +7,43 @@ import '../state/app_state.dart';
 import '../theme.dart';
 
 /// Logo AcidTalk disegnato in codice (nessun asset esterno).
+/// Logo AcidTalk "Goccia acida": fumetto a goccia lime con tre puntini su fondo melanzana
+/// e pallino blu di notifica. Stessa geometria delle icone delle app (viewBox 1024).
 class Logo extends StatelessWidget {
   final double size;
   const Logo({super.key, this.size = 32});
 
   @override
-  Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(size * .26),
-          gradient: const LinearGradient(colors: [Color(0xFF611F69), Color(0xFF1264A3)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-        ),
-        alignment: Alignment.center,
-        child: Icon(Icons.forum_outlined, color: Colors.white, size: size * .56),
-      );
+  Widget build(BuildContext context) => SizedBox(width: size, height: size, child: const CustomPaint(painter: _LogoPainter()));
+}
+
+class _LogoPainter extends CustomPainter {
+  const _LogoPainter();
+  static const aubergine = Color(0xFF3F0E40), lime = Color(0xFFC6F03A), blue = Color(0xFF1D9BD1);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final k = size.width / 1024;
+    canvas.scale(k);
+    canvas.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(0, 0, 1024, 1024), const Radius.circular(230)), Paint()..color = aubergine);
+    const r = Radius.circular(280);
+    final drop = Path()
+      ..moveTo(232, 792)
+      ..lineTo(232, 512)
+      ..arcToPoint(const Offset(512, 232), radius: r)
+      ..arcToPoint(const Offset(792, 512), radius: r)
+      ..arcToPoint(const Offset(512, 792), radius: r)
+      ..close();
+    canvas.drawPath(drop, Paint()..color = lime..isAntiAlias = true);
+    final dot = Paint()..color = aubergine;
+    for (final x in const [382.0, 512.0, 642.0]) {
+      canvas.drawCircle(Offset(x, 512), 46, dot);
+    }
+    canvas.drawCircle(const Offset(770, 262), 58, Paint()..color = blue);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class Avatar extends StatelessWidget {
