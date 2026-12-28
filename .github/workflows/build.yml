@@ -93,6 +93,8 @@ jobs:
     needs: analyze
     runs-on: macos-15-intel  # i runner ARM sono spesso saturi; Flutter produce comunque un .app universale
     steps:
+      - uses: maxim-lobanov/setup-xcode@v1  # Firebase richiede Swift 6.2 (Xcode 26)
+        with: { xcode-version: latest-stable }
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
